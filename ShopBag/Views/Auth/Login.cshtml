@@ -1,0 +1,23 @@
+@model ShopBag.Models.LoginViewModel
+
+<h2>Đăng nhập</h2>
+
+@Html.ValidationSummary(true, "", new { @style = "color:red" })
+
+<form asp-action="Login" method="post">
+    <div>
+        <label asp-for="Username"></label>
+        <input asp-for="Username" />
+        <span asp-validation-for="Username" style="color:red"></span>
+    </div>
+    <div>
+        <label asp-for="Password"></label>
+        <input asp-for="Password" type="password" />
+        <span asp-validation-for="Password" style="color:red"></span>
+    </div>
+    <button type="submit">Đăng nhập</button>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

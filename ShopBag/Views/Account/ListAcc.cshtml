@@ -1,0 +1,24 @@
+@model IEnumerable<Data.Models.AccountModel>
+
+<h2>Danh sách tài khoản</h2>
+<table border="1">
+    <tr>
+        <th>ID</th>
+        <th>Tên đăng nhập</th>
+        <th>Email</th>
+        <th>Họ tên</th>
+        <th>Vai trò</th>
+        <th>Trạng thái</th>
+    </tr>
+    @foreach (var account in Model)
+    {
+        <tr>
+            <td>@account.Id</td>
+            <td>@account.Username</td>
+            <td>@account.Email</td>
+            <td>@account.FullName</td>
+            <td>@account.Role</td>
+            <td>@(account.IsActive ? "Kích hoạt" : "Khóa")</td>
+        </tr>
+    }
+</table>
